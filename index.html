@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16305e">
+<title>전기난로 안전점검표</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16305e;--navy2:#24467f;--ink:#1b2230;--sub:#5d6675;--line:#dfe3ea;--bg:#f3f5f8;--in-bg:#e3f2fd;--in-ink:#0d47a1;--ok:#2b8a3e;--ok-bg:#ebfbee;--ng:#c62828;--ng-bg:#fdecec;--na:#6c757d;--na-bg:#eef0f2;--warn-bg:#fff4e5;--warn:#b25b00;--yel:#ffc400}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.scr{display:none;min-height:100%}
+.scr.on{display:block}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;min-height:56px}
+.top button{border:0;background:none;color:#fff;font-size:22px;width:44px;height:44px;border-radius:10px;cursor:pointer}
+.top .tt{flex:1;font-weight:700;font-size:17px}
+.top .sub{font-size:12px;opacity:.8;margin-right:6px}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px calc(110px + env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:17px}
+.sample{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+/* main */
+#s-main{background:linear-gradient(180deg,#16305e 0%,#1e3d73 55%,#24467f 100%);color:#fff;display:none;flex-direction:column;min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+#s-main.on{display:flex}
+.ver{font-size:11.5px;opacity:.75}
+.m-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0}
+.m-logo{background:#fff;border-radius:14px;padding:10px 16px;display:flex;margin-bottom:18px}
+.m-logo img{height:46px;display:block}
+.m-org{font-size:14px;opacity:.85;margin-bottom:4px}
+.m-title{font-size:30px;font-weight:700;line-height:1.25;margin:0 0 6px}
+.m-title em{font-style:normal;color:var(--yel)}
+.m-slogan{margin-top:14px;border:2px solid var(--yel);color:var(--yel);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14.5px}
+.m-status{width:100%;max-width:460px;margin:12px auto 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;text-align:left;font-size:13.5px}
+.m-status b{color:var(--yel)}
+.m-status .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.12);cursor:pointer}
+.m-status .row:first-of-type{border-top:0}
+.m-btns{width:100%;max-width:460px;margin:0 auto}
+.bigbtn{width:100%;min-height:64px;border:0;border-radius:14px;background:var(--yel);color:#16191f;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.bigbtn svg,.halfbtn svg{width:26px;height:26px}
+.halfs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.halfbtn{min-height:60px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+/* progress */
+.prog{display:flex;gap:6px;margin:4px 0 12px}
+.prog div{flex:1;text-align:center;font-size:12px;color:var(--sub)}
+.prog div i{display:block;height:6px;border-radius:6px;background:var(--line);margin-bottom:4px}
+.prog div.on{color:var(--navy);font-weight:700}
+.prog div.on i,.prog div.done i{background:var(--navy)}
+/* inputs */
+label.f{display:block;font-size:13.5px;color:var(--sub);margin:12px 0 5px;font-weight:500}
+label.f b{color:var(--ng)}
+.in{width:100%;min-height:52px;border:1.5px solid #bcd6f2;background:var(--in-bg);color:var(--in-ink);font-weight:700;border-radius:10px;padding:12px;font-size:16.5px;outline:none;appearance:none;-webkit-appearance:none}
+.in:focus{border-color:var(--in-ink)}
+.in::placeholder{color:#90a8c4;font-weight:400}
+select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d47a1' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select.in.empty{color:#90a8c4;font-weight:400}
+.in[readonly]{background:#eef3f8;border-color:var(--line)}
+.in.miss{border-color:var(--ng);background:var(--ng-bg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fixed{background:var(--ok-bg);border-radius:10px;padding:10px 12px;font-size:13.5px;color:#2d5a36}
+.fixed b{display:block;margin-bottom:2px}
+/* items */
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item.miss{background:var(--ng-bg);margin:0 -14px;padding:12px 14px}
+.q{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:15.5px}
+.q .n{font-weight:700;color:var(--navy);min-width:24px}
+.q .t{flex:1}
+.how{border:1px solid #bcd6f2;background:#fff;color:var(--in-ink);border-radius:999px;font-size:12.5px;padding:4px 10px;white-space:nowrap;cursor:pointer;min-height:32px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.seg button{min-height:56px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;color:var(--sub)}
+.seg button.on[data-v=ok]{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.seg button.on[data-v=ng]{background:var(--ng-bg);border-color:var(--ng);color:var(--ng)}
+.seg button.on[data-v=na]{background:var(--na-bg);border-color:var(--na);color:var(--na)}
+.ngbox{display:none;margin-top:8px}
+.ngbox.show{display:block}
+.ngbox textarea{width:100%;min-height:64px;border:1.5px solid var(--ng);background:#fff;border-radius:10px;padding:10px;font-size:15px}
+.photo{margin-top:10px;border:2px dashed var(--ng);background:var(--ng-bg);border-radius:12px;padding:10px}
+.photo.has{border-style:solid;border-color:var(--ok);background:var(--ok-bg)}
+.photo .req{font-weight:700;color:var(--ng);font-size:14px;margin-bottom:8px}
+.photo.has .req{color:var(--ok)}
+.photo label.pbtn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.photo.has label.pbtn{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.photo img{display:none;width:100%;max-height:260px;object-fit:contain;background:#000;border-radius:8px;margin-top:8px}
+.photo.has img{display:block}
+/* red box */
+.redbox{border:2px solid var(--ng);background:var(--ng-bg);border-radius:12px;padding:12px}
+.redbox .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:700;font-size:15px;cursor:pointer}
+.redbox .chk input{width:24px;height:24px;margin:0;accent-color:var(--ng);flex:none}
+.sumrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sumrow:first-child{border-top:0}
+.sumrow span:first-child{color:var(--sub);min-width:72px}
+.sumrow span:last-child{text-align:right;font-weight:500}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.bar .btn{flex:1}
+.btn{min-height:56px;border:0;border-radius:12px;font-size:16.5px;font-weight:700;cursor:pointer;padding:0 16px}
+.btn.p{background:var(--navy);color:#fff}
+.btn.g{background:#e9edf2;color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ng{background:var(--ng);color:#fff}
+.btn:disabled{opacity:.45}
+/* done */
+.done{text-align:center;padding:24px 8px}
+.done .ic{width:72px;height:72px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:38px;font-weight:700}
+.docno{display:inline-block;background:#eef3f8;color:var(--navy);font-weight:700;border-radius:8px;padding:4px 12px;margin:6px 0 10px}
+.stopbox{border:2px solid var(--ng);background:var(--ng-bg);color:var(--ng);border-radius:12px;padding:12px;font-weight:700;text-align:left;margin:12px 0}
+/* admin */
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.p-review,.p-approve{background:#e7f0ff;color:#1c4fa0}
+.p-done{background:var(--ok-bg);color:var(--ok)}
+.p-rej{background:var(--ng-bg);color:var(--ng)}
+.p-ng{background:var(--ng-bg);color:var(--ng)}
+.li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.li input{width:24px;height:24px;flex:none;accent-color:var(--navy)}
+.li .bd{flex:1;cursor:pointer}
+.li .t1{font-weight:700;font-size:15px}
+.li .t2{font-size:13px;color:var(--sub)}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}
+.tabs2 button{flex:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+.tabs2 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stamps>div{border-left:1px solid var(--line);text-align:center}
+.stamps>div:first-child{border-left:0}
+.stamps .r{background:#eef1f5;font-size:13px;font-weight:700;padding:4px 0;border-bottom:1px solid var(--line)}
+.stamps .b{min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.stamp{width:54px;height:54px;border:2.5px solid var(--ng);color:var(--ng);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;line-height:1.15;transform:rotate(-8deg);word-break:keep-all;text-align:center}
+.stamps .dt{font-size:11px;color:var(--sub)}
+.stamps .w{font-size:12.5px;color:var(--sub)}
+.res{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.res:first-of-type{border-top:0}
+.res .q2{flex:1}
+.res .note{color:var(--ng);font-size:13.5px}
+.mk{font-weight:700;font-size:13px;min-width:52px;text-align:right}
+.mk.ok{color:var(--ok)}.mk.ng{color:var(--ng)}.mk.na{color:var(--na)}
+.hint{font-size:12.5px;color:var(--sub)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal .box{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+@media (min-width:600px){.modal{align-items:center}.modal .box{border-radius:16px}}
+.modal h3{margin:0 0 8px;font-size:18px}
+.modal .btns{display:flex;gap:8px;margin-top:14px}
+.modal .btns .btn{flex:1}
+.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.howgrid div{border-radius:10px;padding:8px 10px;font-size:13.5px}
+.howgrid .o{background:var(--ok-bg);color:#2d5a36}
+.howgrid .x{background:var(--ng-bg);color:#8a1f1f}
+.howgrid b{display:block}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+/* print preview */
+.a4{background:#fff;width:100%;max-width:620px;aspect-ratio:210/297;margin:0 auto;border:1px solid #ccc;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:4% 4.5%;font-size:8.5px;line-height:1.35;display:flex;flex-direction:column}
+@media (min-width:500px){.a4{font-size:11px}}
+.a4 .hd{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:6px}
+.a4 .hd img{height:2.6em}
+.a4 .hd h1{margin:0;font-size:1.6em;color:var(--navy)}
+.a4 table{width:100%;border-collapse:collapse}
+.a4 td,.a4 th{border:1px solid #999;padding:.18em .4em;vertical-align:middle}
+.a4 td.rs{white-space:nowrap;text-align:center;width:5.6em}
+.a4 th{background:#eef1f5;font-weight:700}
+.a4 .appr{width:auto;margin-left:auto}
+.a4 .appr td{width:5.5em;height:4.2em;text-align:center}
+.a4 .appr .st{color:var(--ng);border:1.5px solid var(--ng);border-radius:50%;display:inline-flex;width:3.4em;height:3.4em;align-items:center;justify-content:center;font-weight:700;font-size:.95em;line-height:1.1}
+.a4 .foot{margin-top:auto;border-top:1px solid #999;padding-top:4px;font-size:.85em;color:#444}
+.a4 .ph{height:9em;object-fit:cover;border:1px solid #999}
+</style>
+</head>
+<body>
+
+<!-- ===== 메인 ===== -->
+<section class="scr" id="s-main">
+  <div class="ver" id="ver">PWA v0.1.0</div>
+  <div class="m-hero">
+    <div class="m-logo"><img src="data:image/png;base64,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" alt="(주)고산 KOHSAN"></div>
+    <div class="m-org">(주)고산 아산공장 생산관리팀</div>
+    <h1 class="m-title">전기난로<br><em>안전점검표</em></h1>
+    <div style="opacity:.85;font-size:14px">매일 · 난로마다 1건 · 약 2~3분</div>
+    <div class="m-slogan">자리 비울 땐 전원 OFF, 플러그 뽑기!</div>
+    <div class="m-status" id="mStatus">불러오는 중…</div>
+    <button class="halfbtn" id="installBtn" style="display:none;margin-top:12px;min-height:48px;padding:0 18px">📲 앱 설치 (홈 화면에 추가)</button>
+  </div>
+  <div class="m-btns">
+    <button class="bigbtn" id="goWrite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>안전점검표 작성</button>
+    <div class="halfs">
+      <button class="halfbtn" id="goHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8"/><path d="M12 17h.01"/></svg>작성 방법</button>
+      <button class="halfbtn" id="goAdmin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>관리자 확인</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 작성 ===== -->
+<section class="scr" id="s-write">
+  <div class="top"><button id="wBack" aria-label="뒤로">←</button><div class="tt" id="wTitle">기본정보</div><span class="sub" id="wStep">1/4</span></div>
+  <div class="wrap">
+    <div class="prog" id="prog"></div>
+
+    <div class="step" data-s="0">
+      <div class="card">
+        <h2>1. 기본정보</h2>
+        <label class="f" for="fName">작성자 <b>*</b></label>
+        <select class="in empty" id="fName"><option value="">작성자 선택</option></select>
+        <div class="row2">
+          <div><label class="f" for="fPos">직책</label><input class="in" id="fPos" readonly placeholder="자동 입력"></div>
+          <div><label class="f" for="fDept">부서 <b>*</b></label><input class="in" id="fDept" placeholder="예: 생산관리팀" maxlength="30"></div>
+        </div>
+        <label class="f" for="fZone">담당구역 <b>*</b></label>
+        <select class="in empty" id="fZone"><option value="">담당구역 선택</option><option>출하장</option><option>1번출하장</option><option>2공장 출하장</option></select>
+        <label class="f" for="fHeater">난로 번호 <b>*</b></label>
+        <select class="in empty" id="fHeater"><option value="">담당구역을 먼저 선택</option></select>
+        <label class="f">점검일</label>
+        <input class="in" id="fDate" readonly>
+      </div>
+      <div class="card">
+        <div class="fixed"><b>✓ 난로 본체 4개 항목은 「양호」로 고정 기록됩니다</b>KC 인증 · 전도 차단 장치 · 과열 방지 장치 · 본체 파손·그을음 없음</div>
+      </div>
+    </div>
+
+    <div class="step" data-s="1"><div class="card"><h2>2. 점검① 전원·배선 / 설치환경</h2><div id="list1"></div></div></div>
+    <div class="step" data-s="2"><div class="card"><h2>3. 점검② 사용·관리 / 비상대비</h2><div id="list2"></div></div></div>
+
+    <div class="step" data-s="3">
+      <div class="card"><h2>4. 최종확인</h2><div id="sum"></div></div>
+      <div class="card">
+        <label class="f" for="fMemo" style="margin-top:0">특이사항 (선택)</label>
+        <textarea class="in" id="fMemo" style="min-height:80px;font-weight:500" placeholder="추가로 알릴 내용이 있으면 적어 주세요" maxlength="500"></textarea>
+      </div>
+      <div class="redbox">
+        <label class="chk"><input type="checkbox" id="c1"><span>14번 사진에 전원 OFF·플러그 분리 상태가 보이는 것을 확인했습니다</span></label>
+        <label class="chk"><input type="checkbox" id="c2"><span>위 점검 내용이 사실과 같음을 확인합니다</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><button class="btn g" id="bPrev">이전</button><button class="btn p" id="bNext">다음</button></div>
+</section>
+
+<!-- ===== 제출 완료 ===== -->
+<section class="scr" id="s-done">
+  <div class="top"><button data-go="main" aria-label="메인으로">←</button><div class="tt">제출 완료</div></div>
+  <div class="wrap"><div class="card done" id="doneBody"></div></div>
+  <div class="bar"><button class="btn p" data-go="main">메인으로</button></div>
+</section>
+
+<!-- ===== 작성 방법 ===== -->
+<section class="scr" id="s-help">
+  <div class="top"><button data-go="main" aria-label="메인으로">←</button><div class="tt">작성 방법</div></div>
+  <div class="wrap">
+    <div class="card"><h2>작성 순서</h2>
+      <ol style="margin:0;padding-left:20px;line-height:1.8">
+        <li><b>안전점검표 작성</b>을 누릅니다.</li>
+        <li><b>기본정보</b>: 하늘색 칸에서 작성자·구역·난로 번호를 고릅니다.</li>
+        <li><b>점검①②</b>: 항목마다 양호 / 불량 / 해당없음. 모르면 「ⓘ 점검 방법」.</li>
+        <li><b>14번</b>: 전원 OFF·플러그를 뽑은 상태를 사진으로 찍습니다 (필수).</li>
+        <li><b>최종확인</b>: 빨간 상자 두 곳을 체크하고 「점검표 제출」.</li>
+      </ol>
+    </div>
+    <div class="card" style="border:2px solid var(--ng);background:var(--ng-bg)">
+      <h2 style="color:var(--ng)">⚠ 점검 중 불량을 발견하면</h2>
+      <div style="font-size:14.5px">① 해당 항목 「불량」 선택 → ② 불량 내용 기재 → ③ <b>그 난로는 사용 중지</b> → ④ 반장·검토자에게 즉시 보고<br><b>조치·승인이 끝나기 전에는 그 난로를 켜지 마십시오.</b></div>
+    </div>
+    <div class="card"><h2>자주 묻는 상황</h2>
+      <div style="font-size:14.5px"><b>작성 중 전화가 오거나 앱이 꺼졌어요</b><br>다시 「안전점검표 작성」을 누르면 이어서 작성할 수 있습니다 (16시간 보관).<br><br><b>반려됐어요</b><br>메인 화면의 제출 현황에서 「반려」 줄을 누르면 고쳐서 다시 제출할 수 있습니다.<br><br><b>홈 화면에 추가하려면</b><br>안드로이드: 메인의 「앱 설치」 · 아이폰: Safari 「공유」 → 「홈 화면에 추가」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 관리자 ===== -->
+<section class="scr" id="s-admin">
+  <div class="top"><button data-go="main" aria-label="메인으로">←</button><div class="tt">관리자 확인</div><button id="aOut" style="font-size:13px;width:auto;padding:0 10px;display:none">로그아웃</button></div>
+  <div class="wrap">
+    <div id="aLogin" class="card">
+      <h2>🔒 관리자 로그인</h2>
+      <label class="f" for="aWho">관리자</label>
+      <select class="in empty" id="aWho"><option value="">관리자 선택</option></select>
+      <label class="f" for="aPin">PIN</label>
+      <input class="in" id="aPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN 입력">
+      <div id="aErr" style="color:var(--ng);font-size:13.5px;min-height:20px;margin-top:6px"></div>
+      <button class="btn p" id="aBtn" style="width:100%">로그인</button>
+    </div>
+    <div id="aPinChange" class="card" style="display:none">
+      <h2>🔑 본인 PIN으로 바꿔 주세요</h2>
+      <div class="hint">지금은 임시 PIN입니다. 숫자 4~8자리로 본인만 아는 PIN을 정하세요.</div>
+      <label class="f" for="nPin">새 PIN</label><input class="in" id="nPin" type="password" inputmode="numeric" maxlength="8" placeholder="새 PIN">
+      <label class="f" for="nPin2">새 PIN 확인</label><input class="in" id="nPin2" type="password" inputmode="numeric" maxlength="8" placeholder="한 번 더 입력">
+      <div id="nErr" style="color:var(--ng);font-size:13.5px;min-height:20px;margin-top:6px"></div>
+      <button class="btn p" id="nBtn" style="width:100%">PIN 변경</button>
+    </div>
+    <div id="aList" style="display:none">
+      <div class="tabs2"><button data-t="todo" class="on" id="tTodo">결재 대기</button><button data-t="all" id="tAll">전체</button></div>
+      <div id="aItems"></div>
+    </div>
+  </div>
+  <div class="bar" id="aBar" style="display:none"><button class="btn ok" id="bulkBtn">정상 건 일괄 승인</button></div>
+</section>
+
+<!-- ===== 상세 ===== -->
+<section class="scr" id="s-detail">
+  <div class="top"><button data-go="admin" aria-label="목록으로">←</button><div class="tt">점검표 상세</div></div>
+  <div class="wrap" id="dBody"></div>
+  <div class="bar" id="dBar"></div>
+</section>
+
+<!-- ===== A4 출력 미리보기 ===== -->
+<section class="scr" id="s-print">
+  <div class="top"><button id="pBack" aria-label="뒤로">←</button><div class="tt">A4 출력 미리보기</div></div>
+  <div class="wrap"><div id="pdfLink"></div><div class="a4" id="a4"></div></div>
+</section>
+
+<div class="modal" id="modal"><div class="box" id="mBox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="busy" style="position:fixed;inset:0;background:rgba(255,255,255,.6);z-index:70;display:none;align-items:center;justify-content:center;font-weight:700;color:#16305e;font-size:17px">처리 중…</div>
+
+<script>
+/* 전기난로 안전점검표 PWA — 서버(GAS) 연결판 */
+const APP_VERSION = 'PWA v0.1.0';
+const API_URL = 'https://script.google.com/macros/s/AKfycbylP_RwnTJsLSZuYoh21esFnsO0pXLZIaXpf37c4mFEVFCH5ErDw-9ItK_frvAMkt-T/exec';
+
+/* ---------- 점검 항목 (서버 ITEMS와 같은 코드·순서) ---------- */
+const FIXED = [
+  ['a1','KC 안전인증 마크가 있는 제품이다'],['a2','넘어지면 전원이 꺼지는 전도 차단 장치가 작동한다'],
+  ['a3','과열 방지(온도 차단) 장치가 작동한다'],['a4','본체·발열부·보호망에 파손, 그을음이 없다']];
+const P1 = [
+  ['b1','전원선 피복이 벗겨지거나 꺾이고 눌린 곳이 없다','전선을 손으로 따라가며 벗겨짐·꺾임·가구에 눌린 곳을 봅니다.','피복이 깨끗하고 매끈함','속선이 보이거나 테이프로 감음, 눌려 납작함'],
+  ['b2','플러그·콘센트에 먼지, 습기, 변색(탄 자국)이 없다','플러그를 뽑아 핀과 콘센트 구멍 주변을 봅니다.','깨끗하고 색 변화 없음','검게 그을림, 녹, 먼지 뭉침, 물기'],
+  ['b3','멀티탭 없이 벽 콘센트에 단독으로 연결했다','난로 전선을 따라가 꽂힌 곳을 확인합니다.','벽 콘센트에 난로만 꽂힘','멀티탭·연장선 사용, 다른 기기와 함께 꽂음'],
+  ['b4','전선이 매트 아래나 통로를 지나지 않는다','전선이 지나가는 길을 확인합니다.','벽 쪽으로 정리됨','매트·카펫 아래, 사람이 밟는 통로'],
+  ['b5','사용 중 플러그·전선이 뜨겁지 않다','켠 뒤 10분쯤 지나 플러그를 손등으로 살짝 대 봅니다.','미지근하거나 차가움','뜨거워 오래 대기 어려움, 탄 냄새'],
+  ['c1','난로 주변 1m 안에 종이·옷·박스 등 타는 물건이 없다','난로 앞·옆·뒤 1m(팔 길이 정도)를 둘러봅니다.','1m 안에 빈 공간','종이, 박스, 옷, 커튼, 비닐이 가까이 있음'],
+  ['c2','평평하고 안정된 바닥에 있어 쉽게 넘어지지 않는다','난로를 살짝 밀어 흔들림을 봅니다.','흔들림 없음','기울어진 바닥, 받침 위, 쉽게 넘어짐'],
+  ['c3','물기·습기 있는 곳, 스프레이·유류 근처가 아니다','주변 바닥과 선반을 확인합니다.','건조하고 인화물 없음','물기, 스프레이 캔, 기름통이 가까이 있음'],
+  ['c4','난로 위나 앞에 빨래·수건·장갑을 말리지 않는다','난로 위와 바로 앞을 봅니다.','아무것도 걸려 있지 않음','장갑, 수건, 옷을 걸어 말림']];
+const P2 = [
+  ['d1','퇴근·외출·자리 비움 시 전원을 끄고 플러그를 뽑는다','전원을 끄고 플러그를 뽑은 뒤, 뽑힌 플러그와 콘센트가 함께 보이게 사진을 찍습니다.','플러그가 뽑혀 있음','전원만 끄고 꽂혀 있음', true],
+  ['d2','장시간 연속 사용이나 취침 중 사용을 하지 않는다','사용 시간과 야간 사용 여부를 확인합니다.','필요할 때만 사용','자리 비운 채 계속 켜 둠'],
+  ['d3','난로별 사용 책임자가 정해져 있다','이 난로를 끄고 관리할 사람이 정해졌는지 확인합니다.','책임자 있음','누가 끄는지 모름'],
+  ['e1','가까운 곳에 소화기가 있고 압력계가 정상(녹색)이다','가장 가까운 소화기의 압력계 바늘을 봅니다.','바늘이 녹색 범위','소화기 없음, 바늘이 빨간 범위'],
+  ['e2','화재 시 대피 경로와 119 신고 방법을 알고 있다','가장 가까운 비상구 위치를 떠올려 봅니다.','비상구·신고 방법을 앎','모름']];
+const ALL = [...FIXED.map(x => ({id:x[0], q:x[1], fixed:true})), ...P1.map(x => ({id:x[0], q:x[1]})), ...P2.map(x => ({id:x[0], q:x[1], photo:!!x[5]}))];
+const NUM = {}; ALL.forEach((it, i) => NUM[it.id] = i + 1);
+const HOW = {}; [...P1, ...P2].forEach(x => HOW[x[0]] = x);
+const R = { ok:'양호', ng:'불량', na:'해당없음' };
+const STC = { '검토대기':'p-review', '팀장대기':'p-approve', '결재완료':'p-done', '반려':'p-rej' };
+const STL = { '검토대기':'검토 대기', '팀장대기':'팀장 결재 대기', '결재완료':'결재 완료', '반려':'반려' };
+const DAYS = '일월화수목금토';
+
+/* ---------- 공통 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dLabel = s => { const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s : `${s} (${DAYS[d.getDay()]})`; };
+const short = s => String(s || '').slice(5);   // 'yyyy-MM-dd HH:mm' → 'MM-dd HH:mm'
+const ls = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms); }
+function modal(html, onReady) { $('#mBox').innerHTML = html; $('#modal').classList.add('show'); onReady && onReady($('#mBox')); }
+function closeModal() { $('#modal').classList.remove('show'); }
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+function confirmBox(title, text, okText, onOk, cancelText = '취소', onCancel) {
+  modal(`<h3>${esc(title)}</h3><div style="white-space:pre-line;color:var(--sub)">${esc(text)}</div><div class="btns"><button class="btn g" id="mc">${esc(cancelText)}</button><button class="btn p" id="mo">${esc(okText)}</button></div>`, b => {
+    b.querySelector('#mc').onclick = () => { closeModal(); onCancel && onCancel(); };
+    b.querySelector('#mo').onclick = () => { closeModal(); onOk(); };
+  });
+}
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+/* ---------- 서버 호출 ---------- */
+let SERVER_V = '';
+async function api(fn, ...args) {
+  if (!/^https?:/.test(API_URL)) throw new Error('서버 주소가 설정되지 않았습니다');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  $('#busy').style.display = 'flex';
+  try {
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn, args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', signal: ctl.signal });
+    const j = await r.json();
+    if (j.v && j.v !== SERVER_V) { SERVER_V = j.v; $('#ver').textContent = `${APP_VERSION} · ${SERVER_V}`; }
+    if (!j.ok) throw new Error(j.error || '서버 오류');
+    return j.data;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('응답이 늦습니다. 전파 상태를 확인하고 다시 시도하세요');
+    if (e instanceof TypeError) throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인하세요');
+    throw e;
+  } finally { clearTimeout(t); $('#busy').style.display = 'none'; }
+}
+
+/* ---------- 화면 이동 + 뒤로 버튼 ---------- */
+let cur = 'main', backArmed = 0;
+function show(name, push = true) {
+  cur = name;
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  if (push) { try { history.pushState(null, '', '#' + name); } catch {} }
+  window.scrollTo(0, 0);
+  if (name === 'main') renderMain();
+  if (name === 'admin') renderAdmin();
+}
+window.addEventListener('popstate', () => {
+  closeModal();
+  if (cur === 'write' && step > 0) { goStep(step - 1); try { history.pushState(null, '', '#write'); } catch {} return; }
+  if (['write', 'help', 'done', 'admin'].includes(cur)) return show('main', false);
+  if (cur === 'detail') return show('admin', false);
+  if (cur === 'print') return show('detail', false);
+  if (cur === 'main') {
+    if (Date.now() - backArmed < 2000) return;
+    backArmed = Date.now(); toast('한 번 더 누르면 종료됩니다'); try { history.pushState(null, '', '#main'); } catch {}
+  }
+});
+// 안드로이드 크롬은 터치 없이 만든 기록을 건너뛸 수 있어, 화면을 누를 때 보호를 다시 건다
+document.addEventListener('pointerdown', () => { if (cur === 'main' && location.hash !== '#main') { try { history.pushState(null, '', '#main'); } catch {} } }, { passive: true });
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+
+/* ---------- 기준정보 ---------- */
+let CFG = null;
+async function loadConfig() {
+  try { CFG = await api('getConfig'); ls.set('eh_cfg', CFG); }
+  catch (e) { CFG = ls.get('eh_cfg'); if (!CFG) throw e; toast('서버 연결이 불안정해 저장된 기준정보를 사용합니다'); }
+  $('#fName').innerHTML = '<option value="">작성자 선택</option>' + CFG.writers.map(w => `<option value="${esc(w[0])}">${esc(w[0])} ${esc(w[1])}</option>`).join('');
+  $('#fZone').innerHTML = '<option value="">담당구역 선택</option>' + CFG.zones.map(z => `<option>${esc(z)}</option>`).join('');
+  $('#aWho').innerHTML = '<option value="">관리자 선택</option>' + CFG.admins.map(a => `<option value="${esc(a.key)}">${esc(a.name)} (${esc(a.label)})</option>`).join('');
+}
+
+/* ---------- 메인 ---------- */
+let STATUS = null;
+async function renderMain() {
+  const el = $('#mStatus');
+  try { STATUS = await api('status'); }
+  catch (e) { el.innerHTML = `<span style="color:#ffb4b4">${esc(e.message)}</span>`; return; }
+  const today = STATUS.docs.filter(d => d.date === STATUS.today);
+  let h = `<div style="margin-bottom:4px">오늘 제출 <b>${today.length}건</b> · 결재 대기 <b>${STATUS.pending}건</b></div>`;
+  STATUS.docs.slice(0, 6).forEach(d => {
+    h += `<div class="row" data-no="${esc(d.no)}" data-st="${esc(d.status)}"><span>${esc(d.zone)} ${esc(d.heater)} · ${esc(d.name)}</span><span>${esc(STL[d.status] || d.status)}${d.status === '반려' ? ' ▸' : ''}</span></div>`;
+  });
+  el.innerHTML = h;
+  el.querySelectorAll('.row').forEach(r => r.onclick = () => {
+    const d = STATUS.docs.find(x => x.no === r.dataset.no);
+    if (d.status === '반려') confirmBox('반려된 점검표입니다', `${d.no}\n사유: ${d.reason || '-'}\n내용을 고쳐 다시 제출할까요?`, '수정하기', async () => {
+      try { startWrite(await api('getRejected', d.no)); } catch (e) { toast(e.message); }
+    });
+    else toast(`${d.no} · ${STL[d.status] || d.status}`);
+  });
+}
+$('#goWrite').onclick = () => {
+  if (!CFG) return toast('기준정보를 불러오는 중입니다. 잠시 후 다시 누르세요');
+  const dr = ls.get('eh_draft');
+  if (dr && Date.now() - dr.ts < 16 * 3600e3) confirmBox('이어서 작성할까요?', `${new Date(dr.ts).toLocaleString('ko-KR')}에 작성하던 점검표가 있습니다.`, '이어서 작성', () => startWrite(null, dr), '새로 작성', () => { ls.del('eh_draft'); startWrite(); });
+  else { ls.del('eh_draft'); startWrite(); }
+};
+$('#goHelp').onclick = () => show('help');
+$('#goAdmin').onclick = () => show('admin');
+
+/* ---------- 작성 ---------- */
+const STEPS = ['기본정보', '점검①', '점검②', '최종확인'];
+let step = 0, F = null;
+function blank() { return { name:'', pos:'', dept:'', zone:'', heater:'', memo:'', res:{}, photo:null, editNo:null, token: uuid() }; }
+function buildItems(arr, el) {
+  el.innerHTML = arr.map(x => `<div class="item" id="it-${x[0]}">
+    <div class="q"><span class="n">${NUM[x[0]]}.</span><span class="t">${esc(x[1])}</span><button class="how" data-how="${x[0]}">ⓘ 점검 방법</button></div>
+    <div class="seg">${['ok','ng','na'].map(v => `<button data-v="${v}" data-id="${x[0]}">${R[v]}</button>`).join('')}</div>
+    <div class="ngbox"><textarea data-note="${x[0]}" placeholder="불량 내용을 적어 주세요 (필수)" maxlength="200"></textarea></div>
+    ${x[5] ? `<div class="photo" id="ph"><div class="req">📷 전원 OFF · 플러그 분리 사진 필수</div><label class="pbtn"><input type="file" accept="image/*" capture="environment" hidden id="phIn"><span id="phTxt">사진 찍기 / 첨부</span></label><img id="phImg" alt="첨부 사진"></div>` : ''}
+  </div>`).join('');
+}
+buildItems(P1, $('#list1')); buildItems(P2, $('#list2'));
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { (F.res[b.dataset.id] ||= {}).r = b.dataset.v; paint(b.dataset.id); draft(); });
+document.querySelectorAll('[data-note]').forEach(t => t.oninput = () => { (F.res[t.dataset.note] ||= {}).note = t.value; $('#it-' + t.dataset.note).classList.remove('miss'); draft(); });
+document.querySelectorAll('[data-how]').forEach(b => b.onclick = () => {
+  const x = HOW[b.dataset.how];
+  modal(`<h3>${NUM[x[0]]}. 점검 방법</h3><div style="font-weight:700;margin-bottom:6px">${esc(x[1])}</div><div>${esc(x[2])}</div><div class="howgrid"><div class="o"><b>양호</b>${esc(x[3])}</div><div class="x"><b>불량</b>${esc(x[4])}</div></div><div class="btns"><button class="btn p" id="mo">확인</button></div>`, m => m.querySelector('#mo').onclick = closeModal);
+});
+$('#phIn').onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  $('#phTxt').textContent = '사진 처리 중…';
+  try { F.photo = await makePhoto(f); paintPhoto(); draft(); toast('사진을 첨부했습니다'); }
+  catch { toast('사진을 불러오지 못했습니다'); paintPhoto(); }
+};
+function paint(id) {
+  const el = $('#it-' + id), r = F.res[id] || {};
+  el.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.v === r.r));
+  el.querySelector('.ngbox').classList.toggle('show', r.r === 'ng');
+  el.querySelector('textarea').value = r.note || '';
+  if (r.r && (r.r !== 'ng' || (r.note || '').trim()) && (id !== 'd1' || F.photo)) el.classList.remove('miss');
+}
+function paintPhoto() {
+  $('#ph').classList.toggle('has', !!F.photo);
+  if (F.photo) $('#phImg').src = F.photo; else $('#phImg').removeAttribute('src');
+  $('#phTxt').textContent = F.photo ? '다시 찍기' : '사진 찍기 / 첨부';
+  $('#ph .req').textContent = F.photo ? '✓ 전원 OFF · 플러그 분리 사진 첨부 완료' : '📷 전원 OFF · 플러그 분리 사진 필수';
+  if (F.photo) $('#it-d1').classList.remove('miss');
+}
+function setSel(el, v) { el.value = v || ''; el.classList.toggle('empty', !el.value); }
+function fillHeaters() {
+  const z = $('#fZone').value, el = $('#fHeater'), list = (CFG.heaters || {})[z] || [];
+  el.innerHTML = `<option value="">${z ? '난로 번호 선택' : '담당구역을 먼저 선택'}</option>` +
+    list.map(h => `<option value="${esc(h.no)}"${h.status === '사용중지' ? ' disabled' : ''}>${esc(h.no)}${h.loc ? ' · ' + esc(h.loc) : ''}${h.status === '사용중지' ? ' (사용중지 · 조치 대기)' : ''}</option>`).join('');
+}
+$('#fName').onchange = e => { F.name = e.target.value; const w = CFG.writers.find(x => x[0] === F.name); F.pos = w ? w[1] : ''; $('#fPos').value = F.pos; e.target.classList.toggle('empty', !F.name); e.target.classList.remove('miss'); draft(); };
+$('#fDept').oninput = e => { F.dept = e.target.value; e.target.classList.remove('miss'); draft(); };
+$('#fZone').onchange = e => { F.zone = e.target.value; F.heater = ''; fillHeaters(); setSel($('#fHeater'), ''); e.target.classList.toggle('empty', !F.zone); e.target.classList.remove('miss'); draft(); };
+$('#fHeater').onchange = e => { F.heater = e.target.value; e.target.classList.toggle('empty', !F.heater); e.target.classList.remove('miss'); draft(); };
+$('#fMemo').oninput = e => { F.memo = e.target.value; draft(); };
+function draft() { if (F) { if (!ls.set('eh_draft', { ...F, ts: Date.now(), step })) { const p = F.photo; ls.set('eh_draft', { ...F, photo: null, ts: Date.now(), step }); F.photo = p; } } }
+function startWrite(doc, dr) {
+  F = blank();
+  if (doc) Object.assign(F, { name: doc.name, pos: doc.pos, dept: doc.dept, zone: doc.zone, heater: doc.heater, memo: doc.memo, res: JSON.parse(JSON.stringify(doc.res || {})), photo: doc.photo || null, editNo: doc.no });
+  if (dr) Object.assign(F, dr);
+  setSel($('#fName'), F.name); $('#fPos').value = F.pos; $('#fDept').value = F.dept;
+  setSel($('#fZone'), F.zone); fillHeaters(); setSel($('#fHeater'), F.heater);
+  if (F.heater && !$('#fHeater').value) F.heater = '';
+  $('#fDate').value = dLabel((CFG && CFG.today) || ymd(new Date())); $('#fMemo').value = F.memo || '';
+  [...P1, ...P2].forEach(x => paint(x[0])); paintPhoto();
+  document.querySelectorAll('.miss').forEach(e => e.classList.remove('miss'));
+  $('#c1').checked = false; $('#c2').checked = false;
+  show('write'); goStep(dr ? Math.min(dr.step || 0, 3) : 0);
+  if (doc) toast('반려 사유: ' + (doc.reason || '-'), 4000);
+}
+function goStep(i) {
+  step = i;
+  document.querySelectorAll('#s-write .step').forEach(s => s.style.display = +s.dataset.s === i ? 'block' : 'none');
+  $('#wTitle').textContent = STEPS[i]; $('#wStep').textContent = `${i + 1}/4`;
+  $('#prog').innerHTML = STEPS.map((n, k) => `<div class="${k === i ? 'on' : k < i ? 'done' : ''}"><i></i>${n}</div>`).join('');
+  $('#bPrev').textContent = i === 0 ? '메인으로' : '이전';
+  $('#bNext').textContent = i === 3 ? (F.editNo ? '다시 제출' : '점검표 제출') : '다음';
+  if (i === 3) renderSum();
+  window.scrollTo(0, 0); draft();
+}
+function check(i) {
+  let first = null; const bad = el => { el.classList.add('miss'); first ||= el; };
+  if (i === 0) {
+    if (!F.name) bad($('#fName')); if (!F.dept.trim()) bad($('#fDept')); if (!F.zone) bad($('#fZone')); if (!F.heater) bad($('#fHeater'));
+    if (first) return [first, '하늘색 칸을 모두 채워 주세요'];
+  } else if (i === 1 || i === 2) {
+    let photoMiss = false;
+    (i === 1 ? P1 : P2).forEach(x => {
+      const r = F.res[x[0]];
+      if (!r?.r || (r.r === 'ng' && !(r.note || '').trim())) bad($('#it-' + x[0]));
+      if (x[5] && !F.photo) { bad($('#it-' + x[0])); photoMiss = true; }
+    });
+    if (first) return [first, photoMiss ? '14번 사진을 첨부해야 다음으로 넘어갑니다' : '모든 항목을 선택하고, 불량은 내용을 적어 주세요'];
+  } else if (!$('#c1').checked || !$('#c2').checked) return [$('.redbox'), '빨간 상자의 확인 두 곳에 체크해 주세요'];
+  return null;
+}
+$('#bPrev').onclick = () => { if (step === 0) show('main'); else goStep(step - 1); };
+$('#wBack').onclick = () => $('#bPrev').onclick();
+$('#bNext').onclick = () => {
+  const e = check(step);
+  if (e) { toast(e[1], 2800); e[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (step < 3) goStep(step + 1); else submit();
+};
+function renderSum() {
+  const ng = [...P1, ...P2].filter(x => F.res[x[0]]?.r === 'ng');
+  const cnt = v => [...P1, ...P2].filter(x => F.res[x[0]]?.r === v).length + (v === 'ok' ? 4 : 0);
+  $('#sum').innerHTML = [['작성자', `${F.name} ${F.pos} · ${F.dept}`], ['구역·난로', `${F.zone} · ${F.heater}`], ['점검일', $('#fDate').value], ['결과', `양호 ${cnt('ok')} · 불량 ${cnt('ng')} · 해당없음 ${cnt('na')}`], ['결재선', '담당 → 정연성(검토) → 이원재 팀장']]
+    .map(([k, v]) => `<div class="sumrow"><span>${k}</span><span>${esc(v)}</span></div>`).join('')
+    + (ng.length ? `<div class="stopbox" style="margin-bottom:0">불량 ${ng.length}건 — 제출 후 이 난로는 <u>사용 중지</u>입니다<br>${ng.map(x => `· ${NUM[x[0]]}. ${esc(F.res[x[0]].note)}`).join('<br>')}</div>` : '')
+    + (F.photo ? `<img src="${F.photo}" style="width:100%;max-height:180px;object-fit:contain;background:#000;border-radius:8px;margin-top:10px" alt="14번 사진">` : '');
+}
+async function submit() {
+  const btn = $('#bNext'); btn.disabled = true;
+  const res = {}; [...P1, ...P2].forEach(x => { const r = F.res[x[0]]; res[x[0]] = { r: r.r, note: r.r === 'ng' ? r.note.trim() : '' }; });
+  try {
+    const out = await api('submit', { name: F.name, dept: F.dept.trim(), zone: F.zone, heater: F.heater, memo: (F.memo || '').trim(), res, photo: F.photo, token: F.token, editNo: F.editNo });
+    ls.del('eh_draft');
+    $('#doneBody').innerHTML = `<div class="ic">✓</div><div style="font-size:20px;font-weight:700">점검표를 제출했습니다</div><div class="docno">${esc(out.no)}</div>
+      <div style="color:var(--sub)">${esc(F.zone)} · ${esc(F.heater)} · ${esc(F.name)} ${esc(F.pos)}<br>현재 상태: <b style="color:var(--navy)">검토 대기 (정연성)</b></div>
+      ${out.ng ? `<div class="stopbox">⚠ 불량 ${out.ng}건이 접수되었습니다.<br>이 난로(${esc(F.heater)})는 <u>지금부터 사용 중지</u>하고 반장·검토자에게 즉시 보고하세요.</div>` : `<div style="margin-top:14px;color:var(--ok);font-weight:700">이상 없음 — 퇴근·외출 시 플러그를 꼭 뽑아 주세요</div>`}`;
+    F = null; show('done');
+    loadConfig().catch(() => {});
+  } catch (e) { toast(e.message, 4000); }
+  finally { btn.disabled = false; }
+}
+
+/* ---------- 사진: 축소 + 일시·구역·작성자 표기 ---------- */
+async function loadImg(file) {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch {} }
+  return await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = URL.createObjectURL(file); });
+}
+async function makePhoto(file) {
+  const img = await loadImg(file), W0 = img.width, H0 = img.height; if (!W0) throw 0;
+  let max = 1000, q = 0.7, url = '';
+  for (let k = 0; k < 4; k++) {
+    const sc = Math.min(1, max / Math.max(W0, H0)), w = Math.round(W0 * sc), h = Math.round(H0 * sc);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+    const d = new Date(), txt = `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}  ${F.zone} ${F.heater}  ${F.name}`;
+    const fs = Math.max(14, Math.round(w / 30)); g.font = `700 ${fs}px 'Noto Sans KR', sans-serif`;
+    g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, h - fs * 1.8, Math.min(w, g.measureText(txt).width + fs * 1.2), fs * 1.8);
+    g.fillStyle = '#ffc400'; g.fillText(txt, fs * 0.6, h - fs * 0.55);
+    url = c.toDataURL('image/jpeg', q); if (url.length < 300000) break; max = Math.round(max * .8); q = Math.max(.5, q - .08);
+  }
+  return url;
+}
+
+/* ---------- 관리자 ---------- */
+let SES = null, aTab = 'todo', LIST = [];
+try { SES = JSON.parse(sessionStorage.getItem('eh_ses') || 'null'); } catch {}
+const saveSes = () => { try { SES ? sessionStorage.setItem('eh_ses', JSON.stringify(SES)) : sessionStorage.removeItem('eh_ses'); } catch {} };
+$('#aWho').onchange = e => e.target.classList.toggle('empty', !e.target.value);
+$('#aBtn').onclick = async () => {
+  const err = m => $('#aErr').textContent = m;
+  if (!$('#aWho').value) return err('관리자를 선택하세요');
+  if (!$('#aPin').value) return err('PIN을 입력하세요');
+  try { SES = await api('adminLogin', $('#aWho').value, $('#aPin').value); saveSes(); $('#aPin').value = ''; err(''); renderAdmin(); }
+  catch (e) { $('#aPin').value = ''; err(e.message); }
+};
+$('#nBtn').onclick = async () => {
+  const p = $('#nPin').value, err = m => $('#nErr').textContent = m;
+  if (!/^\d{4,8}$/.test(p)) return err('숫자 4~8자리로 정해 주세요');
+  if (p !== $('#nPin2').value) return err('새 PIN 확인이 일치하지 않습니다');
+  try { await api('changePin', SES.token, p); SES.temp = false; saveSes(); $('#nPin').value = $('#nPin2').value = ''; err(''); toast('PIN을 변경했습니다'); renderAdmin(); }
+  catch (e) { err(e.message); }
+};
+$('#aOut').onclick = async () => { try { await api('logout', SES && SES.token); } catch {} SES = null; saveSes(); renderAdmin(); };
+document.querySelectorAll('.tabs2 button').forEach(b => b.onclick = () => { aTab = b.dataset.t; renderAdmin(); });
+function adminErr(e) { toast(e.message, 3500); if (/만료|다시 로그인/.test(e.message)) { SES = null; saveSes(); renderAdmin(); } }
+async function renderAdmin() {
+  const on = !!SES, temp = on && SES.temp;
+  $('#aLogin').style.display = on ? 'none' : 'block'; $('#aPinChange').style.display = temp ? 'block' : 'none';
+  $('#aList').style.display = on && !temp ? 'block' : 'none'; $('#aOut').style.display = on ? '' : 'none';
+  $('#aBar').style.display = 'none';
+  if (!on || temp) return;
+  $('#tTodo').classList.toggle('on', aTab === 'todo'); $('#tAll').classList.toggle('on', aTab === 'all');
+  try { const r = await api('listDocs', SES.token, aTab); LIST = r.docs; }
+  catch (e) { return adminErr(e); }
+  if (aTab === 'todo') $('#tTodo').textContent = `결재 대기 ${LIST.length}`;
+  $('#aItems').innerHTML = `<div class="hint" style="margin-bottom:8px">${esc(SES.name)} (${esc(SES.label)}) 로그인 중</div>` + (LIST.length ? LIST.map(d => `<div class="li">
+      ${aTab === 'todo' && !d.ng ? `<input type="checkbox" class="bk" value="${esc(d.no)}" data-ver="${d.ver}" checked aria-label="일괄 승인 선택">` : '<span style="width:24px"></span>'}
+      <div class="bd" data-no="${esc(d.no)}"><div class="t1">${esc(d.zone)} · ${esc(d.heater)} <span class="pill ${STC[d.status] || ''}">${esc(STL[d.status] || d.status)}</span> ${d.ng ? `<span class="pill p-ng">불량 ${d.ng}</span>` : ''}</div>
+      <div class="t2">${esc(d.no)} · ${esc(d.name)} ${esc(d.pos)} · ${esc(short(d.at))}</div></div></div>`).join('') : '<div class="card" style="text-align:center;color:var(--sub)">결재할 점검표가 없습니다</div>');
+  $('#aItems').querySelectorAll('.bd').forEach(b => b.onclick = () => openDetail(b.dataset.no));
+  $('#aBar').style.display = aTab === 'todo' && LIST.some(d => !d.ng) ? 'flex' : 'none';
+}
+$('#bulkBtn').onclick = () => {
+  const list = [...document.querySelectorAll('.bk:checked')].map(x => ({ no: x.value, ver: +x.dataset.ver }));
+  if (!list.length) return toast('선택한 점검표가 없습니다');
+  confirmBox('정상 건 일괄 승인', `불량이 없는 ${list.length}건을 한 번에 ${SES.label} 승인합니다.`, '일괄 승인', async () => {
+    try { const r = await api('bulkApprove', SES.token, list); toast(`${r.done}건 승인${r.skipped.length ? ` · 제외 ${r.skipped.length}건` : ''}`, 3500); renderAdmin(); } catch (e) { adminErr(e); }
+  });
+};
+function stampsHtml(d) {
+  let sub = null, after = [];
+  d.steps.forEach(s => { if (s.role === '담당') { sub = s; after = []; } else after.push(s); });
+  const box = (role, who) => { const s = role === '담당' ? sub : after.find(x => x.role === role);
+    if (!s) return `<div><div class="r">${role}</div><div class="b"><div class="w">${esc(who)}</div><div class="w">대기</div></div></div>`;
+    if (s.act === '반려') return `<div><div class="r">${role}</div><div class="b"><div class="stamp" style="background:var(--ng-bg)">반려</div><div class="dt">${esc(short(s.at))}</div></div></div>`;
+    return `<div><div class="r">${role}</div><div class="b"><div class="stamp">${esc(s.who.split(' ')[0])}</div><div class="dt">${esc(short(s.at))}</div></div></div>`; };
+  return `<div class="stamps">${box('담당', d.name)}${box('검토', '정연성')}${box('팀장', '이원재 팀장')}</div>`;
+}
+function resHtml(d) {
+  return ALL.map(it => { const r = d.res[it.id] || {};
+    return `<div class="res"><div class="q2"><b style="color:var(--navy)">${NUM[it.id]}.</b> ${esc(it.q)}${r.note ? `<div class="note">↳ ${esc(r.note)}</div>` : ''}${it.photo && d.photo ? `<img src="${d.photo}" class="dph" style="width:96px;height:96px;object-fit:cover;border-radius:6px;margin-top:6px;display:block;cursor:pointer" alt="14번 사진">` : ''}</div><div class="mk ${esc(r.r)}">${R[r.r] || '-'}${r.fixed ? '<br><span style="font-size:11px;color:var(--sub);font-weight:500">고정</span>' : ''}</div></div>`; }).join('');
+}
+let DOC = null;
+async function openDetail(no) {
+  try { DOC = await api('getDoc', SES.token, no); } catch (e) { return adminErr(e); }
+  const d = DOC;
+  $('#dBody').innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>${esc(d.no)}</b><span class="pill ${STC[d.status] || ''}">${esc(STL[d.status] || d.status)}</span></div>${stampsHtml(d)}</div>
+    <div class="card">${[['작성자', `${d.name} ${d.pos} · ${d.dept}`], ['구역·난로', `${d.zone} · ${d.heater}`], ['점검일', dLabel(d.date)]].map(([k, v]) => `<div class="sumrow"><span>${k}</span><span>${esc(v)}</span></div>`).join('')}
+      ${d.memo ? `<div class="sumrow"><span>특이사항</span><span>${esc(d.memo)}</span></div>` : ''}${d.fix ? `<div class="sumrow"><span>조치내용</span><span>${esc(d.fix)}</span></div>` : ''}${d.reason ? `<div class="sumrow"><span>반려사유</span><span style="color:var(--ng)">${esc(d.reason)}</span></div>` : ''}</div>
+    <div class="card"><h2>점검 결과</h2>${resHtml(d)}</div>
+    <div class="card"><h2>결재 이력</h2>${d.steps.map(s => `<div class="sumrow"><span>${esc(s.role)}</span><span>${esc(s.who)} · ${esc(s.act)} · ${esc(short(s.at))}${s.memo ? `<br><span class="hint">${esc(s.memo)}</span>` : ''}</span></div>`).join('')}</div>`;
+  $('#dBody').querySelectorAll('.dph').forEach(im => im.onclick = () => modal(`<img src="${d.photo}" style="width:100%;border-radius:8px"><div class="btns"><button class="btn g" id="mo">닫기</button></div>`, m => m.querySelector('#mo').onclick = closeModal));
+  const bar = $('#dBar'); bar.innerHTML = '';
+  const add = (t, c, fn) => { const b = document.createElement('button'); b.className = 'btn ' + c; b.textContent = t; b.onclick = fn; bar.appendChild(b); };
+  const done = async (p, msg) => { try { await p; toast(msg, 3000); await openDetail(d.no); } catch (e) { adminErr(e); } };
+  if (d.myTurn) {
+    add('반려', 'ng', () => modal(`<h3>반려</h3><div class="hint">작성자 메인 화면에 사유가 표시됩니다.</div><textarea class="in" id="rr" style="min-height:90px;font-weight:500;margin-top:8px" placeholder="반려 사유 (필수)"></textarea><div class="btns"><button class="btn g" id="mc">취소</button><button class="btn ng" id="mo">반려하기</button></div>`, m => {
+      m.querySelector('#mc').onclick = closeModal;
+      m.querySelector('#mo').onclick = () => { const v = m.querySelector('#rr').value.trim(); if (!v) { m.querySelector('#rr').classList.add('miss'); return; } closeModal(); done(api('reject', SES.token, d.no, d.ver, v), '반려했습니다'); };
+    }));
+    if (d.ng && SES.role === 'review') add('조치확인 후 승인', 'ok', () => modal(`<h3>불량 조치 확인</h3><div class="hint">불량 ${d.ng}건: 조치 내용과 재점검 결과를 확인해야 승인됩니다.</div><textarea class="in" id="fx" style="min-height:80px;font-weight:500;margin-top:8px" placeholder="조치 내용 (필수) 예: 멀티탭 제거, 벽 콘센트 단독 연결"></textarea><label class="chk" style="display:flex;gap:10px;margin-top:10px;font-weight:700"><input type="checkbox" id="rc" style="width:22px;height:22px">재점검 결과 양호를 확인했습니다</label><div class="btns"><button class="btn g" id="mc">취소</button><button class="btn ok" id="mo">조치확인·승인</button></div>`, m => {
+      m.querySelector('#mc').onclick = closeModal;
+      m.querySelector('#mo').onclick = () => { const v = m.querySelector('#fx').value.trim(); if (!v || !m.querySelector('#rc').checked) { toast('조치 내용과 재점검 확인이 필요합니다'); return; } closeModal(); done(api('approve', SES.token, d.no, d.ver, v), '조치 확인 후 승인했습니다 · 난로 사용 재개'); };
+    }));
+    else add(SES.label + ' 승인', 'ok', () => done(api('approve', SES.token, d.no, d.ver), SES.role === 'approve' ? '팀장 결재 완료 · PDF 자동 보관' : '검토 승인했습니다'));
+  }
+  if (d.status === '결재완료') add('A4 출력 미리보기', 'p', () => openPrint(d));
+  bar.style.display = bar.children.length ? 'flex' : 'none';
+  if (cur !== 'detail') show('detail');
+}
+function openPrint(d) {
+  let sub = null, after = []; d.steps.forEach(s => { if (s.role === '담당') { sub = s; after = []; } else after.push(s); });
+  const st = s => s ? `<span class="st">${esc(s.who.split(' ')[0])}</span><div style="font-size:.8em">${esc(short(s.at))}</div>` : '';
+  const rows = ALL.map(it => { const r = d.res[it.id] || {}; return `<tr><td style="text-align:center;width:2em">${NUM[it.id]}</td><td>${esc(it.q)}${r.note ? `<br><span style="color:#c62828">↳ ${esc(r.note)}</span>` : ''}</td><td class="rs">${R[r.r] || '-'}${r.fixed ? '(고정)' : ''}</td></tr>`; }).join('');
+  $('#pdfLink').innerHTML = d.pdf ? `<a class="btn p" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:12px" href="${esc(d.pdf)}" target="_blank" rel="noopener">드라이브에 보관된 PDF 열기</a>` : '<div class="hint" style="margin-bottom:10px">PDF를 만드는 중이거나 만들지 못했습니다. 시트 메뉴 「PDF 다시 만들기」를 사용하세요.</div>';
+  $('#a4').innerHTML = `<div class="hd"><div><img src="${$('.m-logo img').src}" alt="KOHSAN"><h1>전기난로 화재예방 안전점검표</h1><div>문서번호 ${esc(d.no)}</div></div>
+    <table class="appr"><tr><th>담당</th><th>검토</th><th>팀장</th></tr><tr><td>${st(sub)}</td><td>${st(after.find(s => s.role === '검토'))}</td><td>${st(after.find(s => s.role === '팀장'))}</td></tr></table></div>
+    <table style="margin-bottom:6px"><tr><th>점검일</th><td>${dLabel(d.date)}</td><th>작성자</th><td>${esc(d.name)} ${esc(d.pos)} (${esc(d.dept)})</td></tr><tr><th>담당구역</th><td>${esc(d.zone)}</td><th>난로번호</th><td>${esc(d.heater)}</td></tr></table>
+    <table><tr><th>No</th><th>점검 항목</th><th>결과</th></tr>${rows}</table>
+    <div style="display:flex;gap:8px;margin-top:6px;align-items:flex-start">${d.photo ? `<div><img class="ph" src="${d.photo}" alt="14번 사진"><div style="font-size:.85em">14번 전원 OFF·플러그 분리 사진</div></div>` : ''}<div style="flex:1">${d.fix ? `<b>이상조치</b> ${esc(d.fix)}<br>` : ''}${d.memo ? `<b>특이사항</b> ${esc(d.memo)}<br>` : ''}<b>결재이력</b> ${d.steps.map(s => `${esc(s.role)} ${esc(s.who)} ${esc(s.act)} ${esc(short(s.at))}`).join(' / ')}</div></div>
+    <div class="foot">전자결재(PIN)로 서명을 대신함 · 데이터버전 ${d.ver} · 내용확인값 ${esc(d.hash)} · (주)고산 아산공장 생산관리팀</div>`;
+  show('print');
+}
+$('#pBack').onclick = () => show('detail');
+
+/* ---------- 설치 (PWA) ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').style.display = ''; });
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (isIOS && !standalone) $('#installBtn').style.display = '';
+$('#installBtn').onclick = async () => {
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch {} installEvt = null; $('#installBtn').style.display = 'none'; return; }
+  modal(`<h3>아이폰 홈 화면에 추가</h3><div style="line-height:1.8">· Safari 주소창 오른쪽 「…」 또는 하단 공유 버튼(□↑)<br>→ 「홈 화면에 추가」<br>→ 「웹 앱으로 열기」가 켜진 채로 「추가」<br><span class="hint">카카오톡 안에서 열었다면 Safari로 다시 여세요.</span></div><div class="btns"><button class="btn p" id="mo">확인</button></div>`, m => m.querySelector('#mo').onclick = closeModal);
+};
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- 시작 ---------- */
+try { history.replaceState(null, '', '#main'); history.pushState(null, '', '#main'); } catch {}
+show('main', false);
+loadConfig().catch(e => { $('#mStatus').innerHTML = `<span style="color:#ffb4b4">${esc(e.message)}</span>`; });
+
+</script>
+</body>
+</html>

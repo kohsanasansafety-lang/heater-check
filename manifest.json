@@ -1,11 +1,11 @@
 {
-  "name": "전기난로 안전점검표",
-  "short_name": "난로점검",
+  "name": "전기·화재 안전점검표",
+  "short_name": "화재점검",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#16305e",
-  "theme_color": "#16305e",
+  "background_color": "#2a0d0a",
+  "theme_color": "#2a0d0a",
   "lang": "ko",
   "icons": [
     {

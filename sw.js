@@ -1,5 +1,5 @@
 // 화면 요청은 네트워크 먼저, 실패할 때만 캐시. 다른 도메인(API) 요청은 캐시하지 않음.
-const CACHE = 'heater-0.1.1-65efaca8';
+const CACHE = 'heater-0.2.0-27d196da';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
